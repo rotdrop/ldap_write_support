@@ -143,6 +143,12 @@ jobs:
         run: |
           php tests/settings-delegation.php
 
+      - name: Test group template compatibility
+        working-directory: apps/${{ env.APP_NAME }}
+        run: |
+          php tests/group-template.php
+          node --test tests/group-template.test.js
+
       - name: Enable ONLY_FULL_GROUP_BY MySQL option
         run: |
           echo "SET GLOBAL sql_mode=(SELECT CONCAT(@@sql_mode,',ONLY_FULL_GROUP_BY'));" | mysql -h 127.0.0.1 -P 4444 -u root -prootpassword
