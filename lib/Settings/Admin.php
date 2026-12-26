@@ -11,6 +11,8 @@ namespace OCA\LdapWriteSupport\Settings;
 
 use OCA\LdapWriteSupport\AppInfo\Application;
 use OCA\LdapWriteSupport\Service\Configuration;
+use OCA\User_LDAP\Configuration as LDAPConfiguration;
+use OCA\User_LDAP\Helper;
 use OCP\AppFramework\Http\TemplateResponse;
 use OCP\AppFramework\Services\IInitialState;
 use OCP\IL10N;
@@ -32,13 +34,18 @@ class Admin implements IDelegatedSettings {
 	 */
 	#[\Override]
 	public function getForm(): TemplateResponse {
+		$prefixes = $this->ldapHelper->getServerConfigurationPrefixes(true);
+		$prefix = array_shift($prefixes);
+		$attribute = $prefix === null ? '' : strtolower((string)(new LDAPConfiguration($prefix))->ldapGroupMemberAssocAttr);
 		$this->initialStateService->provideInitialState(
 			'templates',
 			[
 				'user' => $this->config->getUserTemplate(),
 				'userDefault' => $this->config->getUserTemplateDefault(),
 				'group' => $this->config->getGroupTemplate(),
-				'groupDefault' => $this->config->getGroupTemplateDefault(),
+				'groupAutomatic' => $this->config->isGroupTemplateAutomatic(),
+				'groupDefault' => $attribute === '' ? '' : $this->config->getGroupTemplateDefault($attribute),
+				'groupMemberAttribute' => $attribute,
 			]
 		);
 		$this->initialStateService->provideInitialState(
