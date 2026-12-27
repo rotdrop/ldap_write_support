@@ -30,7 +30,7 @@
     <screenshot>https://raw.githubusercontent.com/nextcloud/ldap_write_support/master/img/screenshots/users.png</screenshot>
     <dependencies>
         <lib>ldap</lib>
-        <nextcloud min-version="36" max-version="36"/>
+        <nextcloud min-version="35" max-version="36"/>
     </dependencies>
     <commands>
         <command>OCA\LdapWriteSupport\Command\GroupAdminsToLdap</command>
